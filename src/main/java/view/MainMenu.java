@@ -4,6 +4,7 @@ import controller.Controller;
 import dao.DaoImplJDBC;
 import model.Employee;
 import java.sql.SQLException;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.swing.JOptionPane;
@@ -54,6 +55,7 @@ public class MainMenu extends javax.swing.JFrame
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
         jDeleteAllButton = new javax.swing.JButton();
+        jSearchEmployeesButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -128,7 +130,18 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteAllButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 400, 170, 60));
+        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 400, 170, 60));
+
+        jSearchEmployeesButton.setBackground(new java.awt.Color(0, 102, 255));
+        jSearchEmployeesButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jSearchEmployeesButton.setText("Search Employees");
+        jSearchEmployeesButton.setToolTipText("");
+        jSearchEmployeesButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jSearchEmployeesButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jSearchEmployeesButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 400, 170, 60));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -230,6 +243,42 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jDeleteAllButtonActionPerformed
 
+    private void jSearchEmployeesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSearchEmployeesButtonActionPerformed
+        try
+        {
+            String name = JOptionPane.showInputDialog(this, "Enter the name to search:");
+            if (name == null) return;
+            //Sin el if siguiente salen todos los empleados al buscar
+            if (name.isBlank()) {
+                JOptionPane.showMessageDialog(this, "Enter a name to search", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            List<Employee> employees = controller.searchEmployees(name.trim());
+            if (employees.isEmpty()){
+                JOptionPane.showMessageDialog(this, "No employees were found with that name.");
+                return;
+            }
+            
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : employees)
+            {
+                sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", Email: ").append(employee.getEmail())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(this, sb.toString());
+        }
+        catch (SQLException e)
+        {
+            showError("search", e);
+        }
+    }//GEN-LAST:event_jSearchEmployeesButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -318,6 +367,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;
+    private javax.swing.JButton jSearchEmployeesButton;
     private javax.swing.JLabel jUpdate;
     private javax.swing.JButton jUpdateButton;
     // End of variables declaration//GEN-END:variables
