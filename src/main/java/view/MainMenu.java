@@ -56,13 +56,14 @@ public class MainMenu extends javax.swing.JFrame
         jExitButton = new javax.swing.JButton();
         jDeleteAllButton = new javax.swing.JButton();
         jSearchEmployeesButton = new javax.swing.JButton();
+        jCountEmployeesButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 10, 540, 130));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 540, 130));
 
         jAdd.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/NewEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 180, 70));
+        getContentPane().add(jAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 180, 70));
 
         jAddButton.setBorderPainted(false);
         jAddButton.setContentAreaFilled(false);
@@ -71,10 +72,10 @@ public class MainMenu extends javax.swing.JFrame
                 jAddButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 70, 180, 70));
+        getContentPane().add(jAddButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 110, 180, 70));
 
         jUpdate.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/UpdateEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
+        getContentPane().add(jUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, 200, 70));
 
         jUpdateButton.setBorderPainted(false);
         jUpdateButton.setContentAreaFilled(false);
@@ -83,10 +84,10 @@ public class MainMenu extends javax.swing.JFrame
                 jUpdateButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 150, 200, 70));
+        getContentPane().add(jUpdateButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, 200, 70));
 
         jDelete.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/DeleteEmployeeButton.png"))); // NOI18N
-        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 310, 190, 70));
+        getContentPane().add(jDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 190, 190, 70));
 
         jDeleteButton.setBorderPainted(false);
         jDeleteButton.setContentAreaFilled(false);
@@ -95,10 +96,10 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 310, 190, 70));
+        getContentPane().add(jDeleteButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 190, 190, 70));
 
         jList.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/EmployeeListButton.png"))); // NOI18N
-        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 230, 180, 70));
+        getContentPane().add(jList, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 110, 180, 70));
 
         jListButton.setBorderPainted(false);
         jListButton.setContentAreaFilled(false);
@@ -107,7 +108,7 @@ public class MainMenu extends javax.swing.JFrame
                 jListButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 230, 180, 70));
+        getContentPane().add(jListButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 110, 180, 70));
 
         jExit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/ExitButton.png"))); // NOI18N
         getContentPane().add(jExit, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
@@ -130,7 +131,7 @@ public class MainMenu extends javax.swing.JFrame
                 jDeleteAllButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 400, 170, 60));
+        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 290, 170, 60));
 
         jSearchEmployeesButton.setBackground(new java.awt.Color(0, 102, 255));
         jSearchEmployeesButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -141,7 +142,18 @@ public class MainMenu extends javax.swing.JFrame
                 jSearchEmployeesButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jSearchEmployeesButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 400, 170, 60));
+        getContentPane().add(jSearchEmployeesButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 290, 170, 60));
+
+        jCountEmployeesButton.setBackground(new java.awt.Color(0, 102, 255));
+        jCountEmployeesButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jCountEmployeesButton.setText("Count Employees");
+        jCountEmployeesButton.setToolTipText("");
+        jCountEmployeesButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCountEmployeesButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jCountEmployeesButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 380, 170, 60));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -279,6 +291,14 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jSearchEmployeesButtonActionPerformed
 
+    private void jCountEmployeesButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCountEmployeesButtonActionPerformed
+
+        countEmployees most = new countEmployees(this, true, controller);
+        most.setLocationRelativeTo(null);
+        most.setVisible(true);
+
+    }//GEN-LAST:event_jCountEmployeesButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -359,6 +379,7 @@ public class MainMenu extends javax.swing.JFrame
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
+    private javax.swing.JButton jCountEmployeesButton;
     private javax.swing.JLabel jDelete;
     private javax.swing.JButton jDeleteAllButton;
     private javax.swing.JButton jDeleteButton;
