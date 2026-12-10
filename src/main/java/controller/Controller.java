@@ -38,6 +38,11 @@ public class Controller
     {
         return dao.listEmployees();
     }
+    
+    public List<Employee> searchEmployees(String name) throws SQLException
+    {
+        return dao.searchEmployees(name);
+    }
 
     public void exit()
     {
