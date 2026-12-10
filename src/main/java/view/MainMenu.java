@@ -57,6 +57,7 @@ public class MainMenu extends javax.swing.JFrame
         jDeleteAllButton = new javax.swing.JButton();
         jSearchEmployeesButton = new javax.swing.JButton();
         jCountEmployeesButton = new javax.swing.JButton();
+        jFilterBySalaryButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -153,7 +154,18 @@ public class MainMenu extends javax.swing.JFrame
                 jCountEmployeesButtonActionPerformed(evt);
             }
         });
-        getContentPane().add(jCountEmployeesButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 380, 170, 60));
+        getContentPane().add(jCountEmployeesButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 370, 170, 60));
+
+        jFilterBySalaryButton.setBackground(new java.awt.Color(0, 102, 255));
+        jFilterBySalaryButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jFilterBySalaryButton.setText("Filter By Salary");
+        jFilterBySalaryButton.setToolTipText("");
+        jFilterBySalaryButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jFilterBySalaryButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jFilterBySalaryButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 370, 170, 60));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -299,6 +311,50 @@ public class MainMenu extends javax.swing.JFrame
 
     }//GEN-LAST:event_jCountEmployeesButtonActionPerformed
 
+    private void jFilterBySalaryButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jFilterBySalaryButtonActionPerformed
+        try {
+            String input = JOptionPane.showInputDialog(this, "Enter the minimum salary:");
+            if (input == null) return;
+            if (input.isBlank()) {
+                JOptionPane.showMessageDialog(this, "Enter a salary", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            double minSalary = Double.parseDouble(input.trim());
+            if (minSalary < 0) {
+                JOptionPane.showMessageDialog(this, "Salary cannot be negative", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            List<Employee> employees = controller.listEmployeesBySalary(minSalary);
+            if (employees.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "No employees have a salary greater than " + minSalary);
+                return;
+            }
+
+            StringBuilder sb = new StringBuilder();
+            for (Employee employee : employees)
+            {
+                sb.append("ID: ").append(employee.getId())
+                        .append(", Name: ").append(employee.getName())
+                        .append(", Age: ").append(employee.getAge())
+                        .append(", Email: ").append(employee.getEmail())
+                        .append(", Department: ").append(employee.getDepartment())
+                        .append(", Salary: ").append(employee.getSalary())
+                        .append("\n");
+            }
+            JOptionPane.showMessageDialog(this, sb.toString());
+        }
+        catch (NumberFormatException e)
+        {
+            showInvalidNumber();
+        }
+        catch (SQLException e)
+        {
+            showError("filter", e);
+        }
+    }//GEN-LAST:event_jFilterBySalaryButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -385,6 +441,7 @@ public class MainMenu extends javax.swing.JFrame
     private javax.swing.JButton jDeleteButton;
     private javax.swing.JLabel jExit;
     private javax.swing.JButton jExitButton;
+    private javax.swing.JButton jFilterBySalaryButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jList;
     private javax.swing.JButton jListButton;

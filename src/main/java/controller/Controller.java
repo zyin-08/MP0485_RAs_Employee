@@ -39,6 +39,11 @@ public class Controller
         return dao.listEmployees();
     }
     
+    public List<Employee> listEmployeesBySalary(double salary) throws SQLException
+    {
+        return dao.listEmployeesBySalary(salary);
+    }
+    
     public List<Employee> searchEmployees(String name) throws SQLException
     {
         return dao.searchEmployees(name);
