@@ -53,7 +53,7 @@ public class MainMenu extends javax.swing.JFrame
         jListButton = new javax.swing.JButton();
         jExit = new javax.swing.JLabel();
         jExitButton = new javax.swing.JButton();
-        jBackground = new javax.swing.JLabel();
+        jDeleteAllButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -119,10 +119,16 @@ public class MainMenu extends javax.swing.JFrame
         });
         getContentPane().add(jExitButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 110, 70));
 
-        jBackground.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jBackground.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jBackground.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resources/Background.png"))); // NOI18N
-        getContentPane().add(jBackground, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 500));
+        jDeleteAllButton.setBackground(new java.awt.Color(0, 102, 255));
+        jDeleteAllButton.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jDeleteAllButton.setText("Delete All Employees");
+        jDeleteAllButton.setToolTipText("");
+        jDeleteAllButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jDeleteAllButtonActionPerformed(evt);
+            }
+        });
+        getContentPane().add(jDeleteAllButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 400, 170, 60));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -209,6 +215,21 @@ public class MainMenu extends javax.swing.JFrame
         }
     }//GEN-LAST:event_jAddButtonActionPerformed
 
+    private void jDeleteAllButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jDeleteAllButtonActionPerformed
+        try
+        {
+            int opt = JOptionPane.showConfirmDialog(this, "Are you sure you want to delete all employees?", "Confirm", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (opt == JOptionPane.YES_OPTION) {
+                JOptionPane.showMessageDialog(this, controller.deleteAllEmployees() 
+                        ? "All employees were deleted!" : "There were no employees to delete!");
+            }
+        }
+        catch (SQLException e)
+        {
+            showError("delete all", e);
+        }
+    }//GEN-LAST:event_jDeleteAllButtonActionPerformed
+
     private Employee requestEmployee(int id, boolean update)
     {
         String name = JOptionPane.showInputDialog(this, update ? "New name:" : "Enter the employee name:");
@@ -289,8 +310,8 @@ public class MainMenu extends javax.swing.JFrame
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jAdd;
     private javax.swing.JButton jAddButton;
-    private javax.swing.JLabel jBackground;
     private javax.swing.JLabel jDelete;
+    private javax.swing.JButton jDeleteAllButton;
     private javax.swing.JButton jDeleteButton;
     private javax.swing.JLabel jExit;
     private javax.swing.JButton jExitButton;
